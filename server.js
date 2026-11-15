@@ -27,7 +27,8 @@ app.get('/', (req, res) => {
 });
 
 // URL de la antena del Webhook de Discord de tu alianza
-const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1569482168130867200/sVUqXTb4JDSW1HjFarFxJmqF93YnCQBAUUgwEBPT4YJgW-7BBAU63AwGfs7Y4uxnETvB";
+const DISCORD_WEBHOOK_URL = process.env.DISCORD_WEBHOOK_URL;
+
 
 // Función maestra indestructible con el módulo nativo HTTPS. Pasa el Health Check y compila al 100%
 async function enviarRespaldoADiscord(motivo = "Automático") {
