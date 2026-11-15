@@ -14,10 +14,14 @@ const io = new Server(server, { cors: { origin: "*" } });
 app.use(cors());
 app.use(express.json());
 
+const dbUrl = (process.env.DATABASE_URL || "").trim();
+const isInternal = dbUrl.includes("dpg-") && !dbUrl.includes(".render.com");
+
 const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
-    ssl: { rejectUnauthorized: false }
+    connectionString: dbUrl,
+    ssl: isInternal ? false : { rejectUnauthorized: false }
 });
+
 // Inicialización automática de tablas en la nueva base de datos PostgreSQL
 async function initDatabase() {
     try {
