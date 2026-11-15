@@ -18,6 +18,37 @@ const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
     ssl: { rejectUnauthorized: false }
 });
+// Inicialización automática de tablas en la nueva base de datos PostgreSQL
+async function initDatabase() {
+    try {
+        console.log("🔍 DATABASE_URL detectada:", process.env.DATABASE_URL ? "SÍ (Configurada)" : "NO (Vacía)");
+        await pool.query(`
+            CREATE TABLE IF NOT EXISTS commanders (
+                id VARCHAR(100),
+                name VARCHAR(150),
+                event_date VARCHAR(50) DEFAULT '2026-11-06',
+                status VARCHAR(50) DEFAULT 'Pending',
+                chat VARCHAR(50) DEFAULT 'Out',
+                day1 INTEGER DEFAULT 0,
+                day2 INTEGER DEFAULT 0,
+                day3 INTEGER DEFAULT 0,
+                PRIMARY KEY (id, event_date)
+            );
+            CREATE TABLE IF NOT EXISTS blacklist (
+                id VARCHAR(100) PRIMARY KEY,
+                name VARCHAR(150)
+            );
+            CREATE TABLE IF NOT EXISTS events (
+                event_date VARCHAR(50) PRIMARY KEY
+            );
+            INSERT INTO events (event_date) VALUES ('2026-11-06') ON CONFLICT DO NOTHING;
+        `);
+        console.log("✅ Base de datos y tablas inicializadas correctamente.");
+    } catch (err) {
+        console.error("❌ Error inicializando tablas:", err.message || err);
+    }
+}
+initDatabase();
 
 // ==========================================
 // 🛡️ RUTA HEALTH CHECK INDISPENSABLE PARA RENDER
