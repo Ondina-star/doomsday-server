@@ -176,7 +176,7 @@
             "2026-11-06": []
         };
         let blacklist = [{ id: "ID-6666", name: "Traitor_X" }];
-        function initSocketConnection() {
+                function initSocketConnection() {
             if (socket && socket.connected) return;
             socket = io(SERVER_URL);
             
@@ -190,6 +190,12 @@
 
             socket.on('commander_synchronized', () => {
                 console.log("🔄 Sincronización en la nube completada.");
+                fetchDataFromServer();
+            });
+
+            socket.on('error_notification', (err) => {
+                alert(err.message);
+                fetchDataFromServer();
             });
 
             socket.on('commander_id_duplicate', (info) => {
