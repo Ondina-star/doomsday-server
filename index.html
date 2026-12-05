@@ -668,8 +668,11 @@
                 chat: "Out"
             });
             
-            if (socket && socket.connected) {
+                        if (socket && socket.connected) {
                 socket.emit('add_new_commander_cloud', { id: id, name: name, event_date: currentEvent });
+            } else {
+                alert("⚠️ El servidor se está despertando o está desconectado. Espera a que arriba ponga 'OK' antes de añadir miembros.");
+                return;
             }
 
 
